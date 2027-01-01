@@ -3,3 +3,4 @@
 *.IntLib filter=lfs diff=lfs merge=lfs -text lockable
 *.SchDoc filter=lfs diff=lfs merge=lfs -text lockable
 *.PcbDoc filter=lfs diff=lfs merge=lfs -text lockable
+*.SchDot filter=lfs diff=lfs merge=lfs -text lockable

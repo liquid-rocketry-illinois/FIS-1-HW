@@ -36,3 +36,7 @@ production/
 *.PrjPCBUser
 *.Workspace.local
 Recovery/
+History/
+Project Logs for*/
+Project Outputs for*/
+__Previews/

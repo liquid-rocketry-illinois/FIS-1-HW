@@ -20,7 +20,9 @@ cd FIS-1-HW
 
 # 2. Sync Your Local Repository
 
-Every following step needs to be done for every new task you perform. Before starting any new work, make sure your local `main` branch is up to date with the remote repository. Run the following commands in your AV-HW folder. ALWAYS CLOSE KICAD OR ALTIUM WHILE PERFORMING GIT ACTIONS IN THE TERMINAL.
+Every following step needs to be done for every new task you perform. Before starting any new work, make sure your local `main` branch is up to date with the remote repository. Run the following commands in your FIS-1-HW folder. 
+
+ALWAYS CLOSE KICAD OR ALTIUM WHILE PERFORMING GIT ACTIONS IN THE TERMINAL.
 
 ```bash
 git checkout main
