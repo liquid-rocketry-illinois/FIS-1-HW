@@ -2,8 +2,8 @@
 * @redjoj
 
 #  Default owner for ECAD libraries
-/templates/ @liquid-rocketry-illinois/electronics-leads 
-/libraries/ @liquid-rocketry-illinois/electronics-leads 
+/templates/ @redjoj
+/libraries/ @redjoj
 
 # Open
 /pcb/
