@@ -1,9 +1,10 @@
 # Contributing to FIS-1-HW
 
-This repo holds the hardware designs (Altium and KiCad), shared ECAD libraries, and project templates for FIS-1. This guide covers how to get set up, make changes, and get them reviewed.
+This repository holds the hardware designs (Altium and KiCad), shared ECAD libraries, and project templates for FIS-1 (2026-2027). This guide covers how to get set up, make changes, and get them reviewed.
+
 
 ## Repo layout
-
+<!-- subject to change as leads move in n out -->
 | Path | Contents | Reviewed by |
 |---|---|---|
 | `pcb/<project>/` | One folder per board (e.g. `pcb/elec-p-002/`) | Open: any reviewer |
@@ -13,12 +14,14 @@ This repo holds the hardware designs (Altium and KiCad), shared ECAD libraries, 
 
 Ownership is defined in `.github/CODEOWNERS`.
 
-## The rules that matter most
 
-1. **Never commit directly to `main`.** Work on a branch and open a pull request.
-2. **Close Altium / KiCad before running any git command** that changes your working files (`pull`, `checkout`, `merge`).
-3. **Lock an Altium file before you edit it.** Altium files are binary, and Git cannot merge them. See [Locking](#locking-altium-files).
-4. **Never commit generated folders** (`History/`, `Project Logs for*/`, `Project Outputs for*/`, `__Previews/`). `.gitignore` covers them. If `git status` shows one, stop and ask.
+## !! IMPORTANT
+
+1. Please don't commit directly to `main`. Work on a branch and open a pull request.
+2. Close Altium / KiCad (currently used ECAD) before running any git command that changes your working files (e.g., `pull`, `checkout`, `merge`).
+3. Lock an Altium file before you edit it. Altium files are binary, and Git cannot merge them. See [Locking](#locking-altium-files).
+4. Never commit generated folders (`History/`, `Project Logs for*/`, `Project Outputs for*/`, `__Previews/`). The `.gitignore` SHOULD cover this automatically.
+
 
 ## 1. One-time setup
 
@@ -33,15 +36,16 @@ git config lfs.https://github.com/liquid-rocketry-illinois/FIS-1-HW.git/info/lfs
 
 The last line makes `git push` refuse changes to files someone else has locked.
 
-**Authentication:** GitHub does not accept account passwords over HTTPS. Git for Windows ships with Git Credential Manager, which opens a browser login the first time. Otherwise, create a personal access token (GitHub > Settings > Developer settings) and use it as the password. SSH also works if you have a key set up:
+**Authentication:** GitHub does not accept account passwords over HTTPS. Git for Windows ships with Git Credential Manager, which opens a browser login the first time. Otherwise, create a personal access token (GitHub > Settings > Developer settings) and use it as the password. Alternatively, **SSH** also works if you have a key set up:
 
 ```bash
 git clone git@github.com:liquid-rocketry-illinois/FIS-1-HW.git
 ```
 
+
 ## 2. Start a task
 
-Do this for every new task, with Altium and KiCad closed.
+Do this for every new task, with Altium and KiCad *closed*.
 
 ```bash
 git checkout main
@@ -49,7 +53,8 @@ git pull origin main
 git checkout -b <branch-name>
 ```
 
-Name the branch after your netID and the task, e.g. `jsmith-adc-front-end`.
+The branch should be named after your netID (and the task, if you want), e.g. `jwang849-adc-connectors`.
+
 
 ## 3. Make your changes
 
@@ -71,25 +76,25 @@ The text-based files (`.PrjPcb`, `.BomDoc`, `.LibPkg`, KiCad files) do not need 
 
 ### Starting a new board from a template
 
-Copy the **whole template folder** in Explorer, rename the copy, and place it under `pcb/<new-project>/`. Do not use Altium's *Save Project As*: it copies only the `.PrjPcb` file, and the new project keeps pointing at the template's schematic and PCB.
+Copy the **whole ENTIRE template folder** in Explorer, rename the copy, and place it under `pcb/<new-project>/` (where new-project is the project number ELEC-P-XXX).
 
-1. Delete `History/`, `Project Logs for*/`, and `*.PrjPcbStructure` from the copy.
+1. Delete `History/`, `Project Logs for*/`, and `*.PrjPcbStructure` from the copy, since those are project specific.
 2. Rename the `.PrjPcb` and `.BomDoc` to the new project name.
 3. Open the new `.PrjPcb`, compile it (**Project > Compile PCB Project**), and run **Design > Update PCB Document**.
 4. Check that the shared libraries resolve (see below). Do not copy `libraries/altium` into your project folder.
 
 ### Libraries
 
-Projects use the shared libraries in `libraries/altium/` and `libraries/kicad/`. Do not keep a private copy per board, because fixes would never reach your other boards.
+Projects use the shared libraries in `libraries/altium/` and `libraries/kicad/`.
 
 ### Adding a new part to the shared library
 
-Do not edit the shared library files directly. Add new parts through a personal staging file, so two people never edit the same library:
+Preferably don't edit the shared library files directly. Add new parts through a personal staging file, so two people never edit the same library:
 
-1. Create `libraries/altium/staging/staging_<netid>.SchLib` and `staging_<netid>.PcbLib` (lock them like any other file).
-2. Draw the symbol and footprint there. On the symbol, set the footprint model's library to **Any**, not to your staging file, so it resolves after the part moves.
-3. Fill in the parameters: manufacturer part number, LCSC part number, and datasheet link. Put the datasheet in `libraries/altium/datasheets/` and any 3D model in `libraries/altium/3d/`.
-4. Open a pull request (see below). A lead will review it and copy the approved parts into the category library. The staging files are then removed before merge.
+1. Create `libraries/altium/staging/staging_<netid>.SchLib` and `staging_<netid>.PcbLib` (lock them like any other file)
+2. Create the symbols/footprints there. On the symbol, set the footprint model's library to **Any**, not to your staging file, so it resolves after the part moves
+3. Fill in the parameters at a minimum: manufacturer part number, LCSC part number, and datasheet link. Put the datasheet in `libraries/altium/datasheets/` and any 3D model in `libraries/altium/3d/` (you can probably just copy them from Manufacturer Part Search)
+4. Open a pull request (PR) (see below) and a lead will review and copy the parts into the category library. The staging files are then removed before merge.
 
 A new part is ready for review when:
 - Footprint dimensions match the datasheet, and the 3D model (if present) lines up with the pads.
@@ -99,11 +104,12 @@ A new part is ready for review when:
 
 ### KiCad
 
-KiCad files are text, so they do not use LFS or locks. They still merge poorly when two people change the same schematic or board, so coordinate with your team before editing the same file.
+KiCad files are text, so they do not use LFS or locks like Altium does. They still merge poorly when two people change the same schematic or board, so during hardware design make sure you only have one member working per file.
+
 
 ## 4. Commit and push
 
-Check what changed before you stage anything:
+OPTIONAL, check what has changed and needs staging:
 
 ```bash
 git status
@@ -117,7 +123,6 @@ git commit -m "Short summary of what changed and why"
 git push -u origin <branch-name>
 ```
 
-If `git status` lists many files you did not touch, it is probably line-ending differences from Windows. Do not commit them. Ask a lead.
 
 ## 5. Open a pull request
 
@@ -130,7 +135,8 @@ If `git status` lists many files you did not touch, it is probably line-ending d
 
 ### If you get a merge conflict in a binary file
 
-Git cannot merge Altium files. **Do not try to resolve it yourself.** Keep one version, note what the other change was, and redo it by hand. Ask a lead for help. Locking exists to prevent this, so if you hit one, check who edited the file without a lock.
+Git cannot merge Altium files. **Do not try to resolve it yourself.** Keep one version, note what the other change was, and redo it by hand. Ask a lead for help if necessary.
+
 
 ## 6. Releasing a board to fabrication
 
@@ -141,6 +147,7 @@ git tag <project>-rev-A
 git push origin <project>-rev-A
 ```
 
+
 ## Troubleshooting
 
 | Problem | What to do |
@@ -150,4 +157,3 @@ git push origin <project>-rev-A
 | `git push` is rejected because of a lock | Someone else holds the lock on a file you changed. Restore your copy of it and ask the holder. |
 | `git pull` or `checkout` fails because files changed | Close Altium/KiCad, commit or stash your changes, and retry. |
 | `git lfs` is not a command | Install Git LFS and run `git lfs install`. |
-| Files show as modified but you did not edit them | Probably line endings. Do not commit them. Ask a lead. |
