@@ -67,7 +67,7 @@ GenerateClassCluster=0
 DocumentUniqueId=CCDTZAWP
 
 [Document2]
-DocumentPath=..\..\templates\altium_pc104\altium_pc104_template\lri_footprints_connectors.PcbLib
+DocumentPath=lri_footprints_connectors.PcbLib
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -81,7 +81,7 @@ ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
 DItemRevisionGUID=
 GenerateClassCluster=0
-DocumentUniqueId=CBNQQEEX
+DocumentUniqueId=
 
 [Document3]
 DocumentPath=lri_symbols_sheet.SchLib
